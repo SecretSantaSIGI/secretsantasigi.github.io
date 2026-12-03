@@ -8,6 +8,13 @@
     <meta content="Les histoires du SecretSantaSIGI." name="description" />
     <link href="https://secretsantasigi.github.io/images/Deep%20Red%20Secret%20Santa%20Badge.png" rel="icon" />
     <link href="style.css" rel="stylesheet" />
+    <style>
+      .edition[hidden], .archive-pagination[hidden] { display: none !important; }
+      .archive-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin: 1.5rem 0; }
+      .archive-pagination button { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 6px; padding: .45rem .75rem; cursor: pointer; }
+      .archive-pagination button[aria-current="page"] { background: #701d2b; color: #fff; border-color: #701d2b; }
+      .archive-pagination button:disabled { opacity: .4; cursor: default; }
+    </style>
   </head>
   <body>
     <div class="wrapper">
@@ -69,10 +76,50 @@
               </div>
             </article>
           </details>
+          <!-- Pagination automatique : ajouter les nouvelles éditions avant ce bloc. -->
+          <nav class="archive-pagination" aria-label="Pages des archives" hidden></nav>
           <p class="closing">Et ce n’était que le début…</p>
         </div>
         <footer>Secret Santa · Les aventures du Père Noël</footer>
       </main>
     </div>
+    <script>
+      (() => {
+        const pageSize = 5;
+        const editions = Array.from(document.querySelectorAll('.content > details.edition'));
+        const nav = document.querySelector('.archive-pagination');
+        const pageCount = Math.ceil(editions.length / pageSize);
+        if (pageCount <= 1) return;
+
+        function showPage(page, moveFocus = false) {
+          editions.forEach((edition, index) => {
+            edition.hidden = Math.floor(index / pageSize) !== page;
+            if (edition.hidden) edition.open = false;
+          });
+          nav.replaceChildren();
+          function addButton(label, target, disabled = false, current = false) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.disabled = disabled;
+            if (current) button.setAttribute('aria-current', 'page');
+            button.addEventListener('click', () => showPage(target, true));
+            nav.appendChild(button);
+          }
+          addButton('‹ Précédent', page - 1, page === 0);
+          for (let i = 0; i < pageCount; i++) {
+            addButton(String(i + 1), i, false, i === page);
+          }
+          addButton('Suivant ›', page + 1, page === pageCount - 1);
+          nav.hidden = false;
+          if (moveFocus) {
+            const summary = editions[page * pageSize].querySelector('summary');
+            if (summary) summary.focus({ preventScroll: true });
+            window.scrollTo(0, 0);
+          }
+        }
+        showPage(0);
+      })();
+    </script>
   </body>
 </html>
