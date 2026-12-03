@@ -4,3 +4,34 @@
 
 /* Édition 2025 — Prologue */
 .year-2025{--year:#a66b28;--year-ink:#87531c}
+
+
+/* Archives — pagination (indépendante de la navigation des histoires) */
+nav.archive-pagination {
+  background: transparent;
+  padding: 0;
+  color: var(--red);
+}
+nav.archive-pagination button {
+  background: #fff;
+  color: var(--red);
+  border-color: #bd9450;
+}
+nav.archive-pagination button[aria-current="page"] {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+nav.archive-pagination button:disabled {
+  background: transparent;
+  color: #74685f;
+  border-color: var(--line);
+  opacity: 1;
+}
+nav.archive-pagination button:not(:disabled):not([aria-current="page"]):hover {
+  background: #f5f1eb;
+}
+nav.archive-pagination button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
